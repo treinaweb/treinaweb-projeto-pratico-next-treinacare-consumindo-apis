@@ -203,7 +203,7 @@ export default function Home() {
   return (
    <div>
     <Header />
-    <SectionHeader title="Consultas Agendadas" linkText="Ver todas" linkHref="/#"/>
+    <SectionHeader title="Consultas Agendadas" linkText="Ver todas" linkHref="/appointments"/>
     <div className="mt-4 mb-8 sm:grid sm:grid-cols-1 lg:grid-cols-3 gap-4">
       {appointments.map(appointment => (
         <AppointmentCard 

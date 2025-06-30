@@ -16,10 +16,10 @@ export default function SpecialtyFilter({
         <div className="inline-flex gap-2 sm:flex sm:flex-wrap sm:justify-center sm:gap-3">
          <Badge 
             onClick={() => onFilterChange(null)}
-            className={`whitespace-nowrap cursor-pointer py-2 px-4 rounded-full ${
-              !selectedSpecialty
-                ? 'bg-accent to-white hover:bg-accent/90 hover:text-white border-0' 
-                : 'bg-[#e6f7f1] border-0 text-[#1c7261] hover:bg-[#d1f0e6] shadow-sm'
+                     className={`whitespace-nowrap cursor-pointer py-2 px-4 rounded-full ${
+              !selectedSpecialty 
+              ? 'bg-accent text-white hover:bg-accent/90 hover:text-white border-0' 
+              : 'bg-[#e6f7f1] border-0 text-[#1c7261] hover:bg-[#d1f0e6]'
             }`}>
           Todas as especialidades
         </Badge>
@@ -27,9 +27,10 @@ export default function SpecialtyFilter({
         {specialties.map((specialty) => (
          <Badge 
             key={specialty}
+
             onClick={() => onFilterChange(specialty)}
             className={`whitespace-nowrap cursor-pointer py-2 px-4 rounded-full ${
-              !selectedSpecialty
+              selectedSpecialty === specialty
                 ? 'bg-accent to-white hover:bg-accent/90 hover:text-white border-0' 
                 : 'bg-[#e6f7f1] border-0 text-[#1c7261] hover:bg-[#d1f0e6] shadow-sm'
             }`}>

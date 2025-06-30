@@ -1,7 +1,25 @@
-import { Menu } from "lucide-react";
+/* eslint-disable @next/next/no-img-element */
+"use client";	
+
+import { Calendar, Home, LogOut, Menu } from "lucide-react";
 import Link from "next/link";
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "./ui/sheet";
+import { useState } from "react";
 
 export default function Header() {
+  const [open, setOpen] = useState(false);
+
+  const user = {
+    name: "John Doe",
+    email: "johndoe@email.com",
+    image: "https://github.com/wesleygado.png"
+  }
+
+  const menuItems = [
+    {icon: Home, label: "Home", href: "/"},
+    {icon: Calendar, label: "Consultas", href: "/appointments"},
+  ]
+
   return (
      <div className="flex justify-between items-center mb-6">
       <h1 className="text-h1 font-extrabold selected-none drop-shadow-sm">
@@ -13,9 +31,52 @@ export default function Header() {
       </span>
       </h1>
       <div className="bg-white p-3 rounded-full">
-        <button className="flex items-center justify-center">
-          <Menu className="h-6 w-6 text-[#000000]" />
-        </button>
+        <Sheet open={open} onOpenChange={setOpen}>
+          <SheetTrigger asChild>
+          <button className="flex items-center justify-center">
+              <Menu className="h-6 w-6 text-primary" />
+            </button>
+          </SheetTrigger>
+          <SheetContent className="border-l-accent px-6">
+            <SheetHeader>
+              <SheetTitle className="text-primary text-center">
+                Menu
+              </SheetTitle>
+            </SheetHeader>
+            <div className="flex items-center gap-4 mt-2 border-b border-border pb-6">
+              <div className="h-14 w-14 rounded-full overflow-hidden flex-shrink-0">
+                <img 
+                  src={user.image}
+                  alt={user.name}
+                  className="w-full h-full object-cover"
+                  />
+              </div>
+              <div className="flex flex-col">
+                <span className="font-bold text-foreground">{user.name}</span>
+                <span className="text-sm text-muted-foreground">{user.email}</span>
+              </div>
+            </div>
+            <div className="mt-6 flex flex-col gap-5">
+              {menuItems.map((item) => (
+                <a key={item.label}
+                   href={item.href}
+                   onClick={() => setOpen(false)}
+                   className="flex items-center gap-3 text-lg text-primary hover:text-accent transition-colors duration-200"
+                   >
+                  <item.icon className="h-5 w-5 text-accent" />
+                  {item.label}
+                </a>
+              ))}
+              <button 
+                   onClick={() => setOpen(false)}
+                   className="flex items-center gap-3 text-lg text-red-500 hover:text-red-600 transition-colors"
+                   >
+                  <LogOut className="h-5 w-5 text-red-500" />
+                  Sair
+              </button>
+            </div>
+          </SheetContent>
+        </Sheet>
       </div>
     </div>
   )

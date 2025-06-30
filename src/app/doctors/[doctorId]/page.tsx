@@ -68,13 +68,13 @@ export default async function DoctorProfilePage({ params }: DoctorProfilePagePro
   const doctor = doctors[0];
 
 
-/*   if(!doctor) {
+  if(!doctor) {
     return (
       <div className="flex flex-col items-center justify-center h-screen">
         <h1 className="text-2xl font-bold">Médico não encontrado</h1>
       </div>
     );
-  } */
+  }
 
   return (
     <div>
@@ -132,11 +132,13 @@ export default async function DoctorProfilePage({ params }: DoctorProfilePagePro
             <p>{doctor.bio}</p>
           </div>
           <div className="justify-center flex">
-          <button 
+         <Link href={`/doctors/${doctor.id}/schedule`}>
+           <button 
             className="bg-accent w-70 cursor-pointer text-white px-6 py-3 rounded-2xl hover:bg-accent/90 transition-colors duraiton-200 shadow-md"
             >
             Agendar Consulta
           </button>
+         </Link>
        </div>  
         </div>
         

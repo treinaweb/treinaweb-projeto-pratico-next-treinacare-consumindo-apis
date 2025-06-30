@@ -2,13 +2,15 @@
 
 /* eslint-disable @next/next/no-img-element */
 import Header from "@/components/Header";
+import { AlertDialog, AlertDialogAction, AlertDialogDescription, AlertDialogContent, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog";
 import { Badge } from "@/components/ui/badge";
 import { Calendar } from "@/components/ui/calendar";
 import { cn } from "@/lib/utils";
-import { format, formatDate } from "date-fns";
+import { format, set } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { ChevronLeft } from "lucide-react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 const generateTimeSlots = (startHour: number, endHour: number, 
@@ -37,9 +39,20 @@ interface SchedulePagePros{
 }
 
 
-export default function SchedulePage({ params }: DoctorProfilePageProps) {
+export default function SchedulePage({ params }: SchedulePagePros) {
+  const { doctorId } = params;
+  const router = useRouter();
+
   const [selectedDate, setSelectedDate] = useState<Date | undefined>(undefined);
   const [selectedTime, setSelectedTime] = useState<string | undefined>(undefined);
+  const [isAlertOpen, setIsAlertOpen] = useState(false);
+
+  const handleAlertClose = () => {
+    setIsAlertOpen(false);
+    setSelectedDate(undefined);
+    setSelectedTime(undefined);
+    router.push(`/appointments`);
+  }
 
   const handleDateSelect = (date: Date | undefined) => {
     setSelectedDate(date);
@@ -50,7 +63,11 @@ export default function SchedulePage({ params }: DoctorProfilePageProps) {
     setSelectedTime(time);
   }
 
-  console.log(handleDateSelect)
+  const handleScheduleClick = () => {
+    if (selectedDate && selectedTime) {
+      setIsAlertOpen(true);
+    }
+  }
 
 
   const timeSlots = generateTimeSlots(8, 18, 30);
@@ -115,12 +132,33 @@ export default function SchedulePage({ params }: DoctorProfilePageProps) {
                 Horário: {selectedTime}
               </p>
               <button 
+              onClick={handleScheduleClick}
               className="mt-4 bg-accent w-full cursor-pointer text-white px-6 py-3 rounded-2xl hover:bg-accent/90 transition-colors duraiton-200 shadow-md"
               >
                Agendar Consulta
               </button>
             </div>
             )}
+
+            <AlertDialog open={isAlertOpen} onOpenChange={setIsAlertOpen}>
+             <AlertDialogContent>
+              <AlertDialogHeader>
+                <AlertDialogTitle className="text-primary">
+                  Agendamento Confirmado!
+                </AlertDialogTitle>
+                <AlertDialogDescription>
+                  Sua consulta foi agendada com sucesso para {selectedDate && format(selectedDate, "PPP", { locale: ptBR })} às {selectedTime}.
+                </AlertDialogDescription>
+              </AlertDialogHeader>
+              <AlertDialogFooter>
+                <AlertDialogAction
+                  onClick={handleAlertClose}
+                  className="bg-accent text-white hover:bg-accent/90 transition-colors">
+                  OK
+                </AlertDialogAction>
+              </AlertDialogFooter>             
+              </AlertDialogContent>
+            </AlertDialog>
           </div>
         </div>
       </div>
