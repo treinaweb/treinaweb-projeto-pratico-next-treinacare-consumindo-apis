@@ -3,4 +3,5 @@ export interface Doctor {
   name: string;
   specialty: string;
   profilePicture: string;
+  rating: number;
 }
