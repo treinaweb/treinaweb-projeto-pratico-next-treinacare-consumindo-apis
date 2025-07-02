@@ -5,3 +5,11 @@ export interface Doctor {
   profilePicture: string;
   rating: number;
 }
+
+export interface AppointmentsWithDoctor {
+  id: string;
+  date: string;
+  time: string;
+  status: string;
+  doctor: Doctor;
+}

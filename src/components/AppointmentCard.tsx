@@ -7,7 +7,7 @@ export interface AppointmentCardProps {
   doctor: Doctor;
   date: string;
   time: string;
-  status: 'aberto' | 'finalizado';
+  status: string;
 }
 
 export default function AppointmentCard({id, doctor, date, time, status}: AppointmentCardProps) {

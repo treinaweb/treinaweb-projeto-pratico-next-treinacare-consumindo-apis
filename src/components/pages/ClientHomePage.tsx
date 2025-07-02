@@ -2,44 +2,22 @@
 
 import Header from "@/components/Header";
 import SectionHeader from "@/components/SectionHeader";
-import AppointmentCard, { AppointmentCardProps } from "@/components/AppointmentCard";
+import AppointmentCard from "@/components/AppointmentCard";
 import SpecialtyFilter from "@/components/SpecialtyFilter";
 import DoctorCard from "@/components/DoctorCard";
 import { useState } from "react";
-import { Doctor } from "@/types/doctor";
+import { AppointmentsWithDoctor, Doctor } from "@/types/doctor";
 
 
 interface ClientHomeProps {
   doctors: Doctor[];
+  appointments: AppointmentsWithDoctor[];
 }
 
 
-export default function ClientHome({doctors}: ClientHomeProps) {
+export default function ClientHome({doctors, appointments}: ClientHomeProps) {
   const [visibleDoctorsCount, setVisibleDoctorsCount] = useState(4);
   const [selectedSpecialty, setSelectedSpecialty] = useState<string | null>(null);
-  const appointments: AppointmentCardProps[] = [
-  {
-    id: "1",
-    doctor: doctors[0],
-    date: "15 de Maio",
-    time: "10:00",
-    status: "finalizado"
-  },
-  {
-    id: "2",
-    doctor: doctors[1],
-    date: "22 de Abril",
-    time: "11:00",
-    status: "finalizado"
-  },
-  {
-    id: "3",
-    doctor: doctors[2],
-    date: "30 de setembro",
-    time: "12:00",
-    status: "aberto"
-  }
-]
 
   const specialties = Array.from(new Set(doctors.map(doctor => doctor.specialty)));
 
@@ -61,22 +39,25 @@ export default function ClientHome({doctors}: ClientHomeProps) {
     setVisibleDoctorsCount(newCount);
   }
 
-
   return (
    <div>
     <Header />
-    <SectionHeader title="Consultas Agendadas" linkText="Ver todas" linkHref="/appointments"/>
-    <div className="mt-4 mb-8 sm:grid sm:grid-cols-1 lg:grid-cols-3 gap-4">
-      {appointments.map(appointment => (
-        <AppointmentCard 
-          key={appointment.id} 
-          id={appointment.id} 
-          doctor={appointment.doctor} 
-          date={appointment.date} 
-          time={appointment.time} 
-          status={appointment.status} />
-      ))}
-    </div>
+    {appointments.length > 0 && (
+      <>
+       <SectionHeader title="Consultas Agendadas" linkText="Ver todas" linkHref="/appointments"/>
+        <div className="mt-4 mb-8 sm:grid sm:grid-cols-1 lg:grid-cols-3 gap-4">
+          {appointments.map(appointment => (
+            <AppointmentCard 
+              key={appointment.id} 
+              id={appointment.id} 
+              doctor={appointment.doctor} 
+              date={appointment.date} 
+              time={appointment.time} 
+              status={appointment.status} />
+          ))}
+        </div>
+      </>
+    )}
     <SectionHeader title="Médicos Disponíveis" />
     <SpecialtyFilter specialties={specialties} onFilterChange={handleFilterChange} selectedSpecialty={selectedSpecialty}/>
 
