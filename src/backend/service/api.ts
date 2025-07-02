@@ -19,8 +19,7 @@ export async function apiFetch(path: string, options: RequestInit = {}, token?: 
   }); 
 
   if(!response.ok) {
-    const errorData = await response.json();
-    throw new Error(errorData.message || 'An error occurred while fetching data');
+    throw new Error(`${response.status}`);
   }
 
   return response.json();
