@@ -6,7 +6,7 @@ import AppointmentCard from "@/components/AppointmentCard";
 import SpecialtyFilter from "@/components/SpecialtyFilter";
 import DoctorCard from "@/components/DoctorCard";
 import { useState } from "react";
-import { AppointmentsWithDoctor, Doctor } from "@/types/doctor";
+import { AppointmentsWithDoctor, Doctor } from "@/types/types";
 
 
 interface ClientHomeProps {

@@ -10,9 +10,9 @@ export async function getAppointments(token: string, count?: number, status?: st
   return await apiFetch(`/appointments?${params.toString()}`, {}, token);
 }
 
-export async function scheduleAppointment(token: string, doctorId: string, data: string, time: string) {
+export async function scheduleAppointment(token: string, doctorId: string, date: string, time: string) {
   return await apiFetch(`/doctors/${doctorId}/schedule`, {
     method: 'POST',
-    body: JSON.stringify({ data, time }),
+    body: JSON.stringify({ date, time }),
   }, token);
 }

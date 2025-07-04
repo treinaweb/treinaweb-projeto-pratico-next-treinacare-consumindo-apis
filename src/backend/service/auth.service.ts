@@ -1,6 +1,8 @@
+import { cookies } from "next/headers";
 import { apiFetch } from "./api";
 
-export async function getUser(token: string) {
+export async function getUser() {
+  const token  = (await cookies()).get("token")?.value;
   return await apiFetch("/user", {}, token);
 }
 

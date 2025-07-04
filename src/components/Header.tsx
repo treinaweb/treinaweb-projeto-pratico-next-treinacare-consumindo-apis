@@ -4,21 +4,43 @@
 import { Calendar, Home, LogOut, Menu } from "lucide-react";
 import Link from "next/link";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "./ui/sheet";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { User } from "@/types/types";
+import { Button } from "./ui/button";
 
 export default function Header() {
   const [open, setOpen] = useState(false);
+  const [user, setUser] = useState<User | null>(null);
 
-  const user = {
-    name: "John Doe",
-    email: "johndoe@email.com",
-    image: "https://github.com/wesleygado.png"
-  }
+  useEffect(() => {
+    async function fetchUser() {
+      try {
+        const response = await fetch("/api/user", {
+          credentials: "include",
+        });
+
+        if (response.ok) {
+          const userData = await response.json();
+          setUser(userData);
+        }
+      } catch (error) {
+        console.error("Error fetching user data:", error);
+      }
+    }
+
+    fetchUser();
+  }, []);
 
   const menuItems = [
     {icon: Home, label: "Home", href: "/"},
     {icon: Calendar, label: "Consultas", href: "/appointments"},
   ]
+
+  const handleLogout = async () => {
+    await fetch("/api/logout", { method: "POST"});
+    setUser(null);
+    window.location.href = "/";
+  }
 
   return (
      <div className="flex justify-between items-center mb-6">
@@ -43,10 +65,12 @@ export default function Header() {
                 Menu
               </SheetTitle>
             </SheetHeader>
-            <div className="flex items-center gap-4 mt-2 border-b border-border pb-6">
+           {user ? (
+            <>
+               <div className="flex items-center gap-4 mt-2 border-b border-border pb-6">
               <div className="h-14 w-14 rounded-full overflow-hidden flex-shrink-0">
                 <img 
-                  src={user.image}
+                  src={user.avatar}
                   alt={user.name}
                   className="w-full h-full object-cover"
                   />
@@ -68,13 +92,21 @@ export default function Header() {
                 </a>
               ))}
               <button 
-                   onClick={() => setOpen(false)}
-                   className="flex items-center gap-3 text-lg text-red-500 hover:text-red-600 transition-colors"
+                   onClick={handleLogout}
+                   className="flex cursor-pointer items-center gap-3 text-lg text-red-500 hover:text-red-600 transition-colors"
                    >
                   <LogOut className="h-5 w-5 text-red-500" />
                   Sair
               </button>
             </div>
+            </>
+           ) : (
+            <div className="flex flex-col gap-4 mt-6">
+              <Button asChild>
+                <Link href="/login">Entrar</Link>
+              </Button>
+            </div>
+           )} 
           </SheetContent>
         </Sheet>
       </div>

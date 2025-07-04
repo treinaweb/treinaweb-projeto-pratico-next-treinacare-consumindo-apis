@@ -1,7 +1,7 @@
 import { getAppointments } from "@/backend/service/appointment.service";
 import { getDoctors } from "@/backend/service/doctor.service";
 import ClientHome from "@/components/pages/ClientHomePage";
-import { AppointmentsWithDoctor, Doctor } from "@/types/doctor";
+import { AppointmentsWithDoctor, Doctor } from "@/types/types";
 import { cookies } from "next/headers";
 
 export default async function Home() {
@@ -15,6 +15,6 @@ export default async function Home() {
 
 
   return (
-    <ClientHome doctors={doctors} appointments={appointments}/>
+    <ClientHome doctors={doctors} appointments={appointments} token={token}/>
   )
 }

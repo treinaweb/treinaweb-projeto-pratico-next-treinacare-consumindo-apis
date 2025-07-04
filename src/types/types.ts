@@ -13,3 +13,9 @@ export interface AppointmentsWithDoctor {
   status: string;
   doctor: Doctor;
 }
+
+export interface User {
+  name?: string;
+  email?: string;
+  avatar?: string;
+}

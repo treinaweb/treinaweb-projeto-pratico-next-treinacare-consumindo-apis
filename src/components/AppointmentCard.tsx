@@ -1,4 +1,4 @@
-import { Doctor } from '../types/doctor';
+import { Doctor } from '../types/types';
 import Link from "next/link";
 
 
@@ -14,7 +14,7 @@ export default function AppointmentCard({id, doctor, date, time, status}: Appoin
   return (
     <div key={id} className="flex bg-white rounded-lg p-3 mb-3 shadow-sm">
       <div className="w-16 h-16 rounded-full overflow-hidden mr-4">
-        <Link href={`/doctors/${id}`}>
+        <Link href={`/doctors/${doctor.id}`}>
          <img
           src={doctor.profilePicture}
           alt={doctor.name}

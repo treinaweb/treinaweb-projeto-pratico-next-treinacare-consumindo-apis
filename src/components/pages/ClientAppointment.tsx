@@ -3,7 +3,7 @@
 import AppointmentCard from "@/components/AppointmentCard";
 import Header from "@/components/Header";
 import { Badge } from "@/components/ui/badge";
-import { AppointmentsWithDoctor } from "@/types/doctor";
+import { AppointmentsWithDoctor } from "@/types/types";
 import { ChevronLeft } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
